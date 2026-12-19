@@ -20,14 +20,11 @@ jobs:
       CLOUDINARY_API_KEY: test-api-key
       CLOUDINARY_API_SECRET: test-api-secret
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
-          version: 12.23.0
-          run_install: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test:unit
@@ -45,14 +42,11 @@ jobs:
       CLOUDINARY_API_KEY: test-api-key
       CLOUDINARY_API_SECRET: test-api-secret
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
-          version: 12.23.0
-          run_install: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
@@ -70,14 +64,11 @@ jobs:
       CLOUDINARY_API_KEY: test-api-key
       CLOUDINARY_API_SECRET: test-api-secret
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
-          version: 12.23.0
-          run_install: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
