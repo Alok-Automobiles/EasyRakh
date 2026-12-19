@@ -19,8 +19,8 @@ EasyRakh is a modern Khata (ledger) management system built with Next.js. It hel
 
 Install these before starting:
 
-- [Node.js](https://nodejs.org/) 22.13 or newer
-- Corepack (included with supported Node.js 22 releases) or pnpm 11.8.0
+- [Node.js](https://nodejs.org/) 26.x from 26.15.1 (recommended), 24.x from 24.15.0, or 22.x from 22.22.2.
+- [pnpm](https://pnpm.io/installation) 12.30.1
 - MongoDB and Redis, either locally or through compatible hosted services
 - A [Cloudinary](https://cloudinary.com/) account for uploads and production builds
 
@@ -40,10 +40,9 @@ cd EasyRakh
 
 ### 2. Install dependencies
 
-The repository pins the supported pnpm version in `package.json`.
+If you use nvm, run `nvm install` in the repository to select the Node.js version in `.nvmrc`. CI uses the same file. Install the pnpm version pinned in `package.json` before running the following command.
 
 ```bash
-corepack enable
 pnpm install --frozen-lockfile
 ```
 
