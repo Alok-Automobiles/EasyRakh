@@ -272,9 +272,8 @@ export default function AuthParticleField() {
     };
 
     const handlePointerMove = (event: PointerEvent) => {
-      const bounds = canvas.getBoundingClientRect();
-      pointerX = event.clientX - bounds.left;
-      pointerY = event.clientY - bounds.top;
+      pointerX = event.offsetX;
+      pointerY = event.offsetY;
       canvas.dataset.pointerActive = 'true';
       canvas.dataset.pointerX = String(Math.round(pointerX));
       canvas.dataset.pointerY = String(Math.round(pointerY));
@@ -441,7 +440,7 @@ export default function AuthParticleField() {
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-auto absolute inset-0 h-full w-full"
+      className="pointer-events-auto size-64 shrink-0 scale-25 lg:absolute lg:inset-0 lg:size-full lg:scale-100"
       aria-hidden="true"
     />
   );

@@ -29,6 +29,27 @@ test('login form renders accessible fields and client-side validation', async ({
   await expect(page.getByText(/password is required/i)).toBeVisible();
 });
 
+for (const [width, height] of [[320, 568], [568, 320]]) {
+  test(`required fields and submit buttons fit at ${width}×${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    for (const path of ['/login', '/register']) {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+
+      if (path === '/register') {
+        await expect(page.getByLabel(/full name/i)).toBeInViewport({ ratio: 1 });
+      }
+      await expect(page.getByLabel(/email address/i)).toBeInViewport({ ratio: 1 });
+      await expect(page.getByLabel(/^password/i)).toBeInViewport({ ratio: 1 });
+      await expect(page.locator('button[type="submit"]')).toBeInViewport({ ratio: 1 });
+      if (height > width) {
+        const name = path === '/login' ? 'Create one' : 'Sign in';
+        await expect(page.getByRole('link', { name })).toBeInViewport({ ratio: 1 });
+      }
+    }
+  });
+}
+
 test('authentication pages switch between dark and light themes', async ({ page }) => {
   await page.addInitScript(() => {
     window.localStorage.setItem('easyrakh-theme', 'dark');

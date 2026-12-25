@@ -152,7 +152,7 @@ export default function LoginPage() {
             type="submit"
             disabled={loading}
             size="lg"
-            className="group mt-2 h-12 w-full rounded-xl px-7 text-[15px] shadow-[0_10px_24px_rgba(16,185,129,0.22)] sm:w-56"
+            className="group mt-2 h-12 w-full rounded-xl px-7 text-[15px] shadow-[0_10px_24px_rgba(16,185,129,0.22)] lg:w-56"
           >
             {loading ? 'Signing in...' : 'Sign in'}
             {!loading && (

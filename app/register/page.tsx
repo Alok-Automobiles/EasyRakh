@@ -114,8 +114,8 @@ export default function RegisterPage() {
       alternateHref="/login"
     >
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
-          <div className="grid gap-4 sm:grid-cols-2">
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3 lg:space-y-5">
+          <div className="auth-register-identity grid gap-3 sm:grid-cols-2 lg:gap-4">
             <FormField
               control={form.control}
               name="name"
@@ -181,7 +181,7 @@ export default function RegisterPage() {
                     <Input
                       type={showPassword ? 'text' : 'password'}
                       autoComplete="new-password"
-                      placeholder="Create a secure password"
+                      placeholder="Create a password"
                       className="h-12 rounded-xl bg-background/65 pl-11 pr-12 shadow-none"
                       {...field}
                     />
@@ -198,7 +198,7 @@ export default function RegisterPage() {
                 </div>
                 <div
                   className={cn(
-                    'mt-2 flex items-center gap-2 text-xs font-medium',
+                    'flex items-center gap-2 text-xs font-medium lg:mt-2',
                     password.length >= 6 ? 'text-primary' : 'text-muted-foreground',
                   )}
                 >
@@ -220,13 +220,15 @@ export default function RegisterPage() {
           />
 
           <details className="group overflow-hidden rounded-2xl border border-border bg-background/45">
-            <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3.5 outline-none transition-colors hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/40 [&::-webkit-details-marker]:hidden">
-              <span className="flex size-9 items-center justify-center rounded-xl bg-secondary text-secondary-foreground">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-3 py-2 outline-none transition-colors hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/40 lg:gap-3 lg:px-4 lg:py-3.5 [&::-webkit-details-marker]:hidden">
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-xl bg-secondary text-secondary-foreground lg:size-9">
                 <Building2 className="size-[18px]" />
               </span>
-              <span className="min-w-0 flex-1">
+              <span className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-2 lg:block">
                 <span className="block text-sm font-bold text-foreground">Add business details</span>
-                <span className="block text-xs text-muted-foreground">Optional—you can complete this later</span>
+                <span className="block text-xs text-muted-foreground">
+                  Optional<span className="hidden lg:inline">—you can complete this later</span>
+                </span>
               </span>
               <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180" />
             </summary>
@@ -329,7 +331,7 @@ export default function RegisterPage() {
             type="submit"
             disabled={loading}
             size="lg"
-            className="group h-12 w-full rounded-xl px-7 text-[15px] shadow-[0_10px_24px_rgba(16,185,129,0.22)] sm:w-56"
+            className="group h-12 w-full rounded-xl px-7 text-[15px] shadow-[0_10px_24px_rgba(16,185,129,0.22)] lg:w-56"
           >
             {loading ? 'Creating account...' : 'Create account'}
             {!loading && (
