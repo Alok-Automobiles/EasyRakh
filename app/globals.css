@@ -3105,6 +3105,10 @@
 }
 
 @media (max-width: 1023px) {
+  :root:not(.dark) .auth-kinetic-form {
+    --auth-muted: rgb(18 43 33 / 0.68);
+  }
+
   .auth-kinetic-form {
     --auth-faint: var(--auth-muted);
   }
