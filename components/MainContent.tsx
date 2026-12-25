@@ -14,7 +14,7 @@ export default function MainContent({ children, sidebarCollapsed = false }: Main
   
   if (isAuthPage) {
     return (
-      <main className="min-h-screen bg-background text-foreground overflow-x-hidden w-full">
+      <main className="min-h-dvh bg-background text-foreground overflow-x-hidden w-full">
         {children}
       </main>
     );

@@ -13,23 +13,18 @@ export default function AppShell({ children }: AppShellProps) {
   const pathname = usePathname();
   const isMarketingPage =
     pathname === '/' || pathname === '/about' || pathname === '/privacy' || pathname === '/terms';
-  const isAuthPage =
-    pathname === '/login' ||
-    pathname === '/register' ||
-    pathname.startsWith('/forgot-password');
+  const hasAuthScaffold = pathname === '/login' || pathname === '/register';
   const sidebarWidth = '16rem';
 
   if (isMarketingPage) {
     return <div className="marketing-ui min-h-screen bg-background text-foreground">{children}</div>;
   }
 
-  if (isAuthPage) {
+  if (hasAuthScaffold || pathname.startsWith('/forgot-password')) {
     return (
-      <div className="app-ui min-h-screen bg-background text-foreground">
-        <div className="fixed right-4 top-4 z-50">
-          <ThemeToggle
-            surface={pathname === '/login' || pathname === '/register' ? 'nav' : 'default'}
-          />
+      <div className="app-ui min-h-dvh! bg-background text-foreground">
+        <div className={`right-4 top-4 z-50 ${hasAuthScaffold ? 'absolute lg:fixed' : 'fixed'}`}>
+          <ThemeToggle surface={hasAuthScaffold ? 'nav' : 'default'} />
         </div>
         <MainContent sidebarCollapsed={false}>{children}</MainContent>
       </div>
