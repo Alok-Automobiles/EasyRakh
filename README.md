@@ -15,6 +15,10 @@ EasyRakh is a modern Khata (ledger) management system built with Next.js. It hel
 - Redis-backed caching and rate limiting
 - Cloudinary-backed file storage
 
+## Paused features
+
+The [supplier payment planner](docs/supplier-payment-planner.md) is switched off. Ordinary supplier ledgers and Daily Cash remain available. The guide explains which supplier to pay, how much to pay, when to pay, and how to resume planning safely.
+
 ## Prerequisites
 
 Install these before starting:
@@ -112,6 +116,8 @@ The variables are grouped by purpose in `.env.example`:
 | `GEMINI_API_KEY` | No | Enables the AI voice assistant |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | No | Enables password-reset emails |
 | `ADMIN_EMAILS` | No | Comma-separated email addresses allowed to view admin usage |
+| `SUPPLIER_PAYMENTS_ENABLED` | No | Keep `false` while supplier payment planning is paused. Only `true` enables it. |
+| `SUPPLIER_PAYMENTS_EPOCH` | No | Choose a fresh value after each pause so owners must confirm actual cash. See the [reactivation checklist](docs/supplier-payment-planner.md#before-switching-it-back-on). |
 
 For example, `ADMIN_EMAILS=owner@example.com,manager@example.com`. Each address must match the email of a registered EasyRakh account.
 
