@@ -1,5 +1,7 @@
 # Supplier payments: operation, verification, and rollback
 
+**Paused.** Keep `SUPPLIER_PAYMENTS_ENABLED=false` until the team decides to resume. Start with the [feature overview and reactivation checklist](supplier-payment-planner.md) for the owner workflow, a worked example and the checks to perform after deployment.
+
 The feature extends supplier transactions and actual business cash tracking. It is disabled unless `SUPPLIER_PAYMENTS_ENABLED=true`. Set `SUPPLIER_PAYMENTS_EPOCH` explicitly for each activation period, for example `supplier-pilot-2026-09-13`. Changing this value makes previously initialized business balances require owner confirmation before new payment recommendations can be used.
 
 ## Data and accounting contract
@@ -98,8 +100,9 @@ The rollback sequence is:
 2. Confirm the serving application hides the feature, rejects its mutation endpoints, and still accepts ordinary legacy Daily Cash and supplier ledger transactions. Confirm structured-record edit/delete guards remain effective.
 3. Retain all bills, completed supplier debit transactions, allocations, cash confirmations, indexes, and attachments. Existing bills and payments still contribute their original credit/debit amounts to the ledger. Reservations are only internal earmarks; they do not require reversing a financial transaction.
 4. Investigate the affected records and deploy the fix with the feature still disabled. Correct proven errors through reviewed accounting operations; do not bulk delete fields or restore a database snapshot over legitimate later business activity.
-5. Before reactivation, use a **new** `SUPPLIER_PAYMENTS_EPOCH`, deploy the enabled version, and require each owner to confirm the actual business balance. Rebuild bill totals from debit allocations and clear prior reservations in that confirmation transaction.
-6. If legacy payments recorded during the disabled period also settle tracked bills, allocate those existing payments to the correct bills first. Preserve their amount, supplier and actual payment date. Do not add a duplicate debit. Multiple such payments may require incremental repairs before cash confirmation succeeds. Recommendations remain unavailable while allocation issues or cash confirmation requirements remain.
+5. Before reactivation, use a **new** `SUPPLIER_PAYMENTS_EPOCH` and deploy the enabled version. This requires each returning owner to confirm the actual business balance before using recommendations.
+6. If payments recorded during the disabled period settle tracked bills, allocate those existing payments to the correct bills before confirming cash. Preserve their amount, supplier and actual payment date. Do not add a duplicate debit. Multiple payments may need separate corrections.
+7. Confirm the actual balance. The confirmation transaction rebuilds bill totals from debit allocations and clears prior reservations. Recommendations remain unavailable while allocation issues or cash confirmation requirements remain.
 
 An arbitrary GitHub Revert to code written before these guards is **not** the supported rollback. Additional optional database fields alone do not make that safe: old code can delete or move financial records it does not understand, leaving pending amounts and cash inconsistent. A code revert also cannot undo real payments or repair stored accounting errors. If the feature is permanently removed, retain the compatibility guards and the valid ledger records; any later data cleanup is a separate reviewed migration.
 
